@@ -30,6 +30,8 @@ backend:
   database:
     client: better-sqlite3
     connection: ':memory:'
+  # TODO WENPENG - 这个的数据库换成postgre，而不是sqlite，记得73上面有一个postgreDB，可以问下雨晨怎么链接。refer to https://medium.com/@mihigojustin28/integrate-retrieval-augmented-generation-with-backstage-rag-ai-plugin-b3d95b642c7f
+
   # workingDirectory: /tmp # Use this to configure a working directory for the scaffolder, defaults to the OS temp-dir
 
 integrations:
@@ -111,3 +113,34 @@ kubernetes:
 permission:
   # setting this to `false` will disable permissions
   enabled: true
+
+  # TODO WENPWNG - 这里的配置需要改一下，主要是OPENAI_API_KEY
+ai:
+  #(Optional) Supported sources to query information from using RAG. This can be used to omit unnecessary sources from being retrievable. Defaults to [catalog]
+  supportedSources: ['catalog','techdocs','api']
+  prompts:
+    # (Optional) Prefix prompt to add to the query. This prompt is always succeeded by a text blob of embeddings retrieved by the RAG engine.
+    prefix: 'you are an LLM designed to do this and that... based on... Use the following documents to...'
+
+    # Suffix prompt to add to the query. This prompt is always succeeded by text query user has input.
+    suffix: 'Begin! \n Question: \n'
+  storage:
+    pgvector:
+      # (Optional) The size of the chunk to flush when storing embeddings to the DB. Defaults to 500
+      chunksize: 500
+
+  # Embeddings engine configuration options
+  embeddings:
+    # Generic embeddings options
+    # (Optional) The chunk size of an embedding. Determines how big or small the individual pieces of context stored alongside the vectors and sent to the LLM are. Defaults to 1000
+    chunkSize: 1000
+
+    # (Optional) The overlap between adjacent chunks of embeddings. The bigger the number, the more overlap. Defaults to 200
+    chunkOverlap: 200
+    concurrencyLimit: 10
+    openai:
+      # baseURL: 'https://generativelanguage.googleapis.com/v1beta/'
+      modelName: 'text-embedding-3-small'
+      batchSize: 512
+      embeddingsDimensions: 1536
+      openAIApiKey: ${OPENAI_API_KEY}

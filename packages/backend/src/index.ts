@@ -8,6 +8,10 @@
 
 import { createBackend } from '@backstage/backend-defaults';
 
+
+import { ragai } from '../../../plugins/rag-ai';
+
+
 const backend = createBackend();
 
 backend.add(import('@backstage/plugin-app-backend'));
@@ -62,5 +66,7 @@ backend.add(import('@backstage/plugin-kubernetes-backend'));
 // notifications and signals plugins
 backend.add(import('@backstage/plugin-notifications-backend'));
 backend.add(import('@backstage/plugin-signals-backend'));
+
+backend.add(ragai);
 
 backend.start();

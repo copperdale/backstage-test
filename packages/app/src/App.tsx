@@ -24,7 +24,7 @@ import { apis } from './apis';
 import { entityPage } from './components/catalog/EntityPage';
 import { searchPage } from './components/search/SearchPage';
 import { Root } from './components/Root';
-
+import { RagModal } from '@roadiehq/rag-ai';
 
 import {
   AlertDisplay,
@@ -38,7 +38,7 @@ import { RequirePermission } from '@backstage/plugin-permission-react';
 import { catalogEntityCreatePermission } from '@backstage/plugin-catalog-common/alpha';
 import { NotificationsPage } from '@backstage/plugin-notifications';
 import { SignalsDisplay } from '@backstage/plugin-signals';
-import { AidaChatbotPage } from '@internal/plugin-aida-chatbot';
+// import { AidaChatbotPage } from '@internal/plugin-aida-chatbot';
 
 const app = createApp({
   apis,
@@ -99,7 +99,6 @@ const routes = (
     <Route path="/settings" element={<UserSettingsPage />} />
     <Route path="/catalog-graph" element={<CatalogGraphPage />} />
     <Route path="/notifications" element={<NotificationsPage />} />
-    <Route path="/aida-chatbot" element={<AidaChatbotPage />} />
   </FlatRoutes>
 );
 
@@ -109,6 +108,7 @@ export default app.createRoot(
     <OAuthRequestDialog />
     <SignalsDisplay />
     <AppRouter>
+      <RagModal />
       <Root>{routes}</Root>
     </AppRouter>
   </>,
